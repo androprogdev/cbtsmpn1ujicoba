@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="theme-color" content="#1d4ed8">
+<title>Admin CBT</title>
+<style>
+html,body{margin:0;height:100%;background:#eef2f9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;background:#eef2f9}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#0f172a;line-height:1.6}
+#msg a{margin-top:14px;display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px}
+</style>
+</head>
+<body>
+<div id="msg">Memuat...</div>
+<noscript>Aktifkan JavaScript untuk membuka CBT.</noscript>
+<script>
+(function () {
+  /* ================= EDIT BAGIAN INI SAJA ================= */
+  // Alamat web app Aplikasi (diakhiri /exec).
+  // Siswa : alamat GitHub Pages     Admin Aplikasi : alamat GitHub Pages?page=admin
+  var LANDING = 'https://script.google.com/macros/s/AKfycbyws2vzfvKbpTl4eNmZw5G0G2idV-AnUvvFbsDz5ept6BesBPghbeO1-bvzdtP1w-o/exec?page=guru';
+  // Dikosongkan di halaman utama. Pada folder guru/ diisi 'guru' (lihat guru/index.html)
+  var FORCE_PAGE = 'guru';
+  /* ======================================================== */
+
+  // Hanya alamat web app Google Apps Script yang boleh dibungkus (mencegah penyalahgunaan)
+  var OK = /^https:\/\/script\.google\.com\/(?:macros\/|a\/macros\/[^\/]+\/|a\/[^\/]+\/macros\/)s\/[A-Za-z0-9_-]+\/exec(?:\?[^#\s]*)?$/;
+  var q = new URLSearchParams(location.search), u = q.get('u');
+  if (!u) { // tanpa ?u= : buka Aplikasi; ?page=admin membuka halaman admin Aplikasi
+    u = LANDING;
+    var pg = FORCE_PAGE || q.get('page');
+    if (pg === 'admin' || pg === 'guru') u += (u.indexOf('?') >= 0 ? '&' : '?') + 'page=' + pg;
+  }
+  var msg = document.getElementById('msg');
+
+  if (!OK.test(u)) {
+    msg.innerHTML = '';
+    var t = document.createElement('div'); t.textContent = 'Alamat ujian tidak valid atau belum diatur.'; msg.appendChild(t);
+    if (OK.test(LANDING)) { var a = document.createElement('a'); a.href = location.pathname; a.textContent = 'Kembali ke halaman utama'; msg.appendChild(a); }
+    return;
+  }
+  var f = document.createElement('iframe');
+  f.id = 'f'; f.src = u; f.title = 'CBT';
+  // fullscreen: agar layar penuh CBT dapat berjalan di dalam bingkai
+  f.setAttribute('allow', 'fullscreen');
+  f.setAttribute('allowfullscreen', '');
+  f.addEventListener('load', function () { msg.style.display = 'none'; });
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
